@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two-Profile Messenger (Beginner)</title>
+  <style>
+    /* ---------- RESET & BASE ---------- */
+    /* Remove default margin/padding and set a nice font */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background: #1e2f3f;  /* dark background */
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    /* Main card – looks like a phone screen */
+    .messenger-box {
+      max-width: 480px;
+      width: 100%;
+      background: #eef3f9;
+      border-radius: 36px 36px 28px 28px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      overflow: hidden;
+    }
+
+    /* ---------- TOP: two profile buttons ---------- */
+    .profile-header {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: #d3dfec;
+      padding: 18px 12px 12px 12px;
+      border-bottom: 2px solid #b2c6db;
+    }
+
+    /* Each profile button */
+    .profile-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 18px 10px 18px;
+      border-radius: 40px;
+      transition: 0.2s;
+      flex: 1;
+    }
+
+    /* Circle with letter */
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #2b4b6e;
+      color: white;
+      font-size: 26px;
+      font-weight: bold;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: 0.2s;
+    }
+
+    /* Different colors for A and B */
+    .avatar-a { background: #1f6390; }
+    .avatar-b { background: #8a4f2b; }
+
+    .profile-btn .name {
+      margin-top: 4px;
+      font-weight: 600;
+      color: #1a2b3b;
+      font-size: 0.95rem;
+    }
+
+    /* When a profile is active (selected) */
+    .profile-btn.active {
+      background: #ffffffd9;
+      backdrop-filter: blur(2px);
+      box-shadow: 0 4px 12px rgba(0, 20, 40, 0.25);
+      border-radius: 40px;
+    }
+
+    .profile-btn.active .avatar {
+      box-shadow: 0 0 0 3px white, 0 0 0 5px #3b7ca5;
+    }
+
+    /* ---------- CHAT AREA (where messages appear) ---------- */
+    .chat-area {
+      background: #e3ebf5;
+      padding: 18px 14px 12px 14px;
+      min-height: 400px;
+      max-height: 440px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* scrollbar style */
+    .chat-area::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-area::-webkit-scrollbar-track {
+      background: #cddae9;
+      border-radius: 10px;
+    }
+    .chat-area::-webkit-scrollbar-thumb {
+      background: #59748f;
+      border-radius: 10px;
+    }
+
+    /* ---------- MESSAGE BUBBLES ---------- */
+    .message {
+      max-width: 78%;
+      padding: 12px 16px;
+      border-radius: 22px;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      word-wrap: break-word;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      animation: fadeIn 0.2s ease;
+    }
+
+    /* message from the active profile (right side) */
+    .message.sent {
+      align-self: flex-end;
+      background: #cfe0ff;
+      border-bottom-right-radius: 4px;
+      color: #0b1f2f;
+    }
+
+    /* message from the other profile (left side) */
+    .message.received {
+      align-self: flex-start;
+      background: #ffffff;
+      border-bottom-left-radius: 4px;
+      color: #1a2a3a;
+    }
+
+    /* timestamp inside bubble */
+    .message .time {
+      display: block;
+      font-size: 0.6rem;
+      opacity: 0.55;
+      margin-top: 6px;
+      text-align: right;
+    }
+    .message.received .time {
+      text-align: left;
+    }
+
+    /* empty state (when no messages) */
+    .empty-chat {
+      text-align: center;
+      color: #5a7087;
+      font-size: 1rem;
+      padding: 40px 0;
+      opacity: 0.7;
+      font-style: italic;
+    }
+
+    /* ---------- INPUT BAR (bottom) ---------- */
+    .input-bar {
+      background: #d3dfec;
+      padding: 14px 16px 18px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      border-top: 2px solid #b6c9dd;
+    }
+
+    .input-bar input {
+      flex: 1;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 50px;
+      background: white;
+      font-size: 1rem;
+      outline: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    .input-bar input:focus {
+      outline: 2px solid #3b7ca5;
+    }
+
+    .input-bar button {
+      background: #1f5e8a;
+      border: none;
+      color: white;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 4px 10px rgba(0, 30, 50, 0.25);
+    }
+
+    .input-bar button:hover {
+      background: #2e77a3;
+      transform: scale(1.02);
+    }
+    .input-bar button:active {
+      transform: scale(0.93);
+    }
+
+    /* small footer */
+    .footer-note {
+      text-align: center;
+      font-size: 0.6rem;
+      color: #5b7491;
+      background: #cbd8e9;
+      padding: 6px 0;
+      letter-spacing: 0.3px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0.3; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="messenger-box">
+
+  <!-- ===== PROFILE HEADER ===== -->
+  <div class="profile-header">
+    <button class="profile-btn active" id="btnA" data-profile="A">
+      <div class="avatar avatar-a">A</div>
+      <span class="name">Alex</span>
+    </button>
+    <button class="profile-btn" id="btnB" data-profile="B">
+      <div class="avatar avatar-b">B</div>
+      <span class="name">Blake</span>
+    </button>
+  </div>
+
+  <!-- ===== CHAT MESSAGES ===== -->
+  <div class="chat-area" id="chatContainer">
+    <div class="empty-chat">💬 No messages yet</div>
+  </div>
+
+  <!-- ===== INPUT ===== -->
+  <div class="input-bar">
+    <input type="text" id="msgInput" placeholder="Type a message..." autocomplete="off">
+    <button id="sendBtn">➤</button>
+  </div>
+
+  <div class="footer-note">
+    💾 messages saved in <strong>localStorage</strong> · <span id="countDisplay">0</span>
+  </div>
+</div>
+
+<script>
+  // ================================================================
+  //  BEGINNER-FRIENDLY JAVASCRIPT
+  //  Everything is explained with comments.
+  // ================================================================
+
+  // ------ 1. GRAB ALL THE HTML ELEMENTS WE NEED ------
+  const chatArea = document.getElementById('chatContainer');
+  const msgInput = document.getElementById('msgInput');
+  const sendBtn = document.getElementById('sendBtn');
+  const btnA = document.getElementById('btnA');
+  const btnB = document.getElementById('btnB');
+  const countSpan = document.getElementById('countDisplay');
+
+  // This variable stores which profile is active right now: 'A' or 'B'
+  let activeProfile = 'A';   // Alex is active by default
+
+  // The key we use to store messages in localStorage
+  const STORAGE_KEY = 'twoProfileMessages';
+
+  // ------ 2. FUNCTIONS TO SAVE AND LOAD FROM LOCALSTORAGE ------
+
+  // Get all messages from localStorage (returns an array)
+  function getMessages() {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      try {
+        return JSON.parse(stored);  // convert from string to array
+      } catch (e) {
+        return [];  // if something is wrong, return empty array
+      }
+    }
+    return [];  // no data yet
+  }
+
+  // Save messages array to localStorage
+  function saveMessages(messages) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+    // also update the message count in the footer
+    countSpan.textContent = messages.length;
+  }
+
+  // ------ 3. SHOW MESSAGES ON THE SCREEN ------
+
+  function renderMessages() {
+    const messages = getMessages();   // array of message objects
+
+    // If there are no messages, show the empty state
+    if (messages.length === 0) {
+      chatArea.innerHTML = `<div class="empty-chat">💬 No messages yet</div>`;
+      countSpan.textContent = 0;
+      return;
+    }
+
+    // Build the HTML for all messages
+    let html = '';
+    for (let msg of messages) {
+      // msg = { from: 'A' or 'B', text: 'hello', timestamp: '12:34' }
+      const isSent = (msg.from === activeProfile);   // true if this message is from active profile
+      const bubbleClass = isSent ? 'sent' : 'received';   // 'sent' = right side, 'received' = left side
+      const time = msg.timestamp || '00:00';   // fallback
+
+      // Escape text to prevent any HTML injection (safe for beginners)
+      const safeText = escapeHTML(msg.text);
+
+      html += `
+        <div class="message ${bubbleClass}">
+          ${safeText}
+          <span class="time">${time}</span>
+        </div>
+      `;
+    }
+
+    // Put the HTML into the chat area
+    chatArea.innerHTML = html;
+
+    // Auto-scroll to the bottom (so newest message is visible)
+    chatArea.scrollTop = chatArea.scrollHeight;
+
+    // update count in footer
+    countSpan.textContent = messages.length;
+  }
+
+  // A small helper to make text safe (avoid code injection)
+  function escapeHTML(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  // ------ 4. SEND A NEW MESSAGE ------
+
+  function sendMessage() {
+    const text = msgInput.value.trim();   // remove extra spaces
+    if (text === '') {
+      msgInput.focus();   // focus back to input
+      return;             // don't send empty messages
+    }
+
+    // get current messages
+    const messages = getMessages();
+
+    // create new message object
+    const newMsg = {
+      from: activeProfile,   // 'A' or 'B'
+      text: text,
+      timestamp: getCurrentTime()   // e.g. "14:32"
+    };
+
+    // add to array
+    messages.push(newMsg);
+
+    // save to localStorage
+    saveMessages(messages);
+
+    // clear input
+    msgInput.value = '';
+
+    // refresh the screen
+    renderMessages();
+
+    // focus back to input so user can type again
+    msgInput.focus();
+  }
+
+  // helper: get current time as string "HH:MM"
+  function getCurrentTime() {
+    const now = new Date();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    return hours + ':' + minutes;
+  }
+
+  // ------ 5. SWITCH ACTIVE PROFILE ------
+
+  function setActiveProfile(profile) {
+    if (profile === activeProfile) return;   // already active
+
+    // update the variable
+    activeProfile = profile;
+
+    // update the visual: highlight the active button
+    if (profile === 'A') {
+      btnA.classList.add('active');
+      btnB.classList.remove('active');
+    } else { // profile === 'B'
+      btnB.classList.add('active');
+      btnA.classList.remove('active');
+    }
+
+    // re-render messages because the alignment (left/right) changes
+    renderMessages();
+  }
+
+  // ------ 6. ADD SOME EXAMPLE MESSAGES (if empty) ------
+
+  function addExampleMessages() {
+    const existing = getMessages();
+    if (existing.length === 0) {
+      // create a few example messages
+      const demo = [
+        { from: 'A', text: 'Hello Blake! 👋', timestamp: '09:15' },
+        { from: 'B', text: 'Hey Alex! How are you?', timestamp: '09:17' },
+        { from: 'A', text: 'Check out this messenger app.', timestamp: '09:20' },
+        { from: 'B', text: 'I like the two-profile switching!', timestamp: '09:22' },
+      ];
+      saveMessages(demo);
+    }
+  }
+
+  // ------ 7. EVENT LISTENERS (connect buttons and input) ------
+
+  // When user clicks on profile A
+  btnA.addEventListener('click', function() {
+    setActiveProfile('A');
+  });
+
+  // When user clicks on profile B
+  btnB.addEventListener('click', function() {
+    setActiveProfile('B');
+  });
+
+  // When user clicks the send button
+  sendBtn.addEventListener('click', sendMessage);
+
+  // When user presses Enter key in the input field
+  msgInput.addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+      event.preventDefault();   // stop default form behavior
+      sendMessage();
+    }
+  });
+
+  // (optional) if localStorage changes in another tab, update screen
+  window.addEventListener('storage', function(event) {
+    if (event.key === STORAGE_KEY) {
+      renderMessages();   // refresh when data changes elsewhere
+    }
+  });
+
+  // ------ 8. START THE APP ------
+
+  // Make sure A is active by default (highlight)
+  btnA.classList.add('active');
+  btnB.classList.remove('active');
+  activeProfile = 'A';
+
+  // Add example messages if there are none
+  addExampleMessages();
+
+  // Render messages for the first time
+  renderMessages();
+
+  // Focus the input so user can start typing immediately
+  msgInput.focus();
+
+  // That's it! The app is ready.
+  // All messages are stored in localStorage, so they stay even after refresh.
+</script>
+</body>
+</html>

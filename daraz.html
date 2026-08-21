@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daraz - First Page (Basic)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f1f3f6;
+      display: flex;
+      justify-content: center;
+      padding: 20px 10px;
+    }
+    .container {
+      max-width: 1000px;
+      width: 100%;
+      background: white;
+      border-radius: 12px;
+      padding: 16px 18px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+      border-bottom: 2px solid #f0f0f0;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #f57224;
+    }
+    .logo i {
+      margin-right: 6px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 160px;
+      display: flex;
+      background: #f5f7fa;
+      border-radius: 30px;
+      border: 1px solid #ddd;
+      overflow: hidden;
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      padding: 10px 16px;
+      background: transparent;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-box button {
+      background: transparent;
+      border: none;
+      padding: 0 16px;
+      color: #f57224;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .header-icons {
+      display: flex;
+      gap: 18px;
+      font-size: 15px;
+      color: #333;
+    }
+    .header-icons span {
+      cursor: default;
+    }
+    .header-icons i {
+      margin-right: 4px;
+      color: #f57224;
+    }
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      background: #fafbfc;
+      padding: 12px 14px;
+      border-radius: 30px;
+      margin-bottom: 20px;
+      border: 1px solid #eee;
+    }
+    .categories span {
+      font-size: 14px;
+      font-weight: 500;
+      color: #222;
+      cursor: default;
+    }
+    .categories span i {
+      color: #f57224;
+      margin-right: 6px;
+    }
+    .banner {
+      background: #f57224;
+      color: white;
+      padding: 30px 20px;
+      border-radius: 16px;
+      margin-bottom: 22px;
+      text-align: center;
+      background-image: linear-gradient(135deg, #f57224, #ff8c42);
+    }
+    .banner h2 {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+    .banner p {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+    .flash-sale {
+      background: #fff7f0;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+      border: 1px solid #ffe0cc;
+    }
+    .flash-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .flash-header h3 {
+      font-size: 22px;
+      color: #f57224;
+    }
+    .flash-header h3 i {
+      margin-right: 8px;
+    }
+    .timer {
+      background: #222;
+      color: white;
+      padding: 4px 16px;
+      border-radius: 40px;
+      font-weight: bold;
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    .flash-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-around;
+    }
+    .flash-item {
+      background: white;
+      padding: 10px 12px;
+      border-radius: 14px;
+      text-align: center;
+      min-width: 80px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      border: 1px solid #f0e8e0;
+    }
+    .flash-item .icon {
+      font-size: 38px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .flash-item .price {
+      font-weight: bold;
+      color: #f57224;
+      font-size: 16px;
+    }
+    .flash-item .old {
+      font-size: 13px;
+      color: #999;
+      text-decoration: line-through;
+      margin-left: 6px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+      gap: 14px;
+      background: #fafbfc;
+      padding: 18px 12px;
+      border-radius: 16px;
+      border: 1px solid #eee;
+      margin-bottom: 16px;
+    }
+    .grid-item {
+      text-align: center;
+      padding: 8px 4px;
+      border-radius: 12px;
+      background: white;
+      transition: 0.1s;
+      border: 1px solid #f0f0f0;
+    }
+    .grid-item i {
+      font-size: 30px;
+      color: #f57224;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .grid-item span {
+      font-size: 13px;
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+    .footer {
+      text-align: center;
+      color: #888;
+      font-size: 13px;
+      border-top: 1px solid #eee;
+      padding-top: 16px;
+      margin-top: 8px;
+    }
+    .footer i {
+      color: #f57224;
+    }
+    @media (max-width: 600px) {
+      .header { flex-direction: column; align-items: stretch; }
+      .header-icons { justify-content: space-around; }
+      .banner h2 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="logo">
+      <i class="fas fa-tag"></i> Daraz
+    </div>
+    <div class="search-box">
+      <input type="text" placeholder="Search products..." />
+      <button><i class="fas fa-search"></i></button>
+    </div>
+    <div class="header-icons">
+      <span><i class="fas fa-user"></i> Account</span>
+      <span><i class="fas fa-heart"></i> Wishlist</span>
+      <span><i class="fas fa-shopping-cart"></i> Cart <strong>(2)</strong></span>
+    </div>
+  </div>
+  <div class="categories">
+    <span><i class="fas fa-bars"></i> All</span>
+    <span><i class="fas fa-mobile-alt"></i> Mobiles</span>
+    <span><i class="fas fa-laptop"></i> Laptops</span>
+    <span><i class="fas fa-tshirt"></i> Fashion</span>
+    <span><i class="fas fa-home"></i> Home</span>
+    <span><i class="fas fa-dumbbell"></i> Sports</span>
+  </div>
+  <div class="banner">
+    <h2> Big Sale! Up to 100% OFF</h2>
+    <p>Checkout the best deals on electronics, fashion & more</p>
+  </div>
+  <div class="flash-sale">
+    <div class="flash-header">
+      <h3> Flash Sale</h3>
+      <span class="timer" id="timerDisplay">02:34:15</span>
+    </div>
+    <div class="flash-items">
+      <div class="flash-item">
+        <span class="icon">📱</span>
+        <span class="price">15000Rs</span><span class="old">10000Rs</span>
+      </div>
+      <div class="flash-item">
+        <span class="icon">👟</span>
+        <span class="price">200Rs</span><span class="old">100Rs</span>
+      </div>
+      <div class="flash-item">
+        <span class="icon">🕶️</span>
+        <span class="price">500Rs</span><span class="old">300Rs</span>
+      </div>
+      <div class="flash-item">
+        <span class="icon">⌚</span>
+        <span class="price">400Rs</span><span class="old">200Rs</span>
+      </div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="grid-item"><i class="fas fa-mobile-alt"></i><span>Mobiles</span></div>
+    <div class="grid-item"><i class="fas fa-laptop"></i><span>Laptops</span></div>
+    <div class="grid-item"><i class="fas fa-headphones"></i><span>Audio</span></div>
+    <div class="grid-item"><i class="fas fa-tshirt"></i><span>Fashion</span></div>
+    <div class="grid-item"><i class="fas fa-couch"></i><span>Furniture</span></div>
+    <div class="grid-item"><i class="fas fa-wine-bottle"></i><span>Groceries</span></div>
+    <div class="grid-item"><i class="fas fa-dumbbell"></i><span>Fitness</span></div>
+    <div class="grid-item"><i class="fas fa-tv"></i><span>TV</span></div>
+  </div>
+  <div class="footer">
+    <i class="fas fa-copyright"></i> 2026 Daraz · basic first page
+  </div>
+</div>
+
+ 
+
+</body>
+</html>

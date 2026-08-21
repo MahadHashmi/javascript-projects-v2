@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Simple Registration System</title>
+
+    <style>
+        body{
+            background-color:rgb(14, 14, 14);
+            font-family:Arial;
+        }
+        .page{
+            width:400px;
+            margin:auto;
+            margin-top:50px;
+            background-color:rgb(102, 101, 101);
+            border:2px solid black;
+            padding:20px;
+            border-radius: 20px;
+        }
+        h2{
+            text-align:center;
+        }
+        label{
+            font-weight:bold;
+        }
+        input{
+            width:100%;
+            padding:8px;
+            margin-top:5px;
+            margin-bottom:15px;
+            border:1px solid black;
+        }
+        button{
+            width:100%;
+            padding:10px;
+            border:1px solid black;
+            background-color:rgb(1, 250, 250);
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        #successPage{
+            display:none;
+        }
+        #loginPage{
+            display:none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+<div id="signupPage" class="page">
+
+<h2>Sign Up</h2>
+
+<form id="signupForm">
+<label>Name</label>
+<input
+type="text"
+id="name"
+placeholder="Enter Name"
+required>
+
+<label>Email</label>
+
+<input
+type="email"
+id="email"
+placeholder="Enter Email"
+required>
+
+<label>Phone</label>
+
+<input
+type="text"
+id="phone"
+placeholder="Enter Phone Number"
+required>
+
+<label>Password</label>
+
+<input
+type="password"
+id="password"
+placeholder="Enter Password"
+required>
+
+<button type="submit">Register</button>
+</form>
+</div>
+<div id="successPage" class="page">
+<h2>You have registered successfully.</h2>
+<p><b>Name :</b>
+<span id="showName"></span></p>
+<p>
+<b>Email :</b>
+<span id="showEmail"></span></p>
+<p><b>Phone :</b>
+<span id="showPhone"></span></p>
+<p><b>Password :</b>
+<span id="showPassword"></span></p>
+<button id="okButton">OK</button>
+</div>
+<div id="loginPage" class="page">
+<h2>Login</h2>
+<form id="loginForm">
+<label>Email</label>
+<input
+type="email"
+id="loginEmail">
+<label>Password</label>
+<input
+type="password"
+id="loginPassword">
+<button type="submit">Login</button>
+</form>
+<br>
+<button id="backButton">Go Back To Signup</button>
+</div>
+<script>
+let signupForm = document.getElementById("signupForm");
+let successPage = document.getElementById("successPage");
+let signupPage = document.getElementById("signupPage");
+let loginPage = document.getElementById("loginPage");
+let okButton = document.getElementById("okButton");
+let backButton = document.getElementById("backButton");
+signupForm.addEventListener("submit", function(event) 
+{
+    event.preventDefault();
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+    let password = document.getElementById("password").value;
+    if(name=="" || email=="" || phone=="" || password=="")
+    {
+        alert("Please fill all fields.");
+        return;
+    }
+    document.getElementById("showName").innerHTML = name;
+    document.getElementById("showEmail").innerHTML = email;
+    document.getElementById("showPhone").innerHTML = phone;
+    document.getElementById("showPassword").innerHTML = password;
+    document.getElementById("loginEmail").value = email;
+    document.getElementById("loginPassword").value = password;
+    signupPage.style.display = "none";
+    successPage.style.display = "block";
+});
+okButton.addEventListener("click", function()
+{
+    successPage.style.display = "none";
+    loginPage.style.display = "block";
+});
+backButton.addEventListener("click", function()
+{
+    loginPage.style.display = "none";
+    signupPage.style.display = "block";
+});
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Furfuri Nagar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #04f0f8;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .messenger-box {
+            max-width: 480px;
+            width: 100%;
+            background: #f11101;
+            border-radius: 26px;
+            box-shadow: 20px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .profile-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px 12px;
+            background: green;
+            border-bottom: 2px solid #73ff01;
+            gap: 20px;
+        }
+
+        .profile-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: rgb(255, 0, 0);
+            font-weight: 500;
+        }
+
+        .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 0 0 2px #000000;
+            transition: 0.2s;
+            margin-bottom: 4px;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-a {
+            background: #ff0000;
+        }
+
+        .avatar-b {
+            background: #fffb00;
+        }
+
+        .profile-btn.active {
+            background: #ca8401d9;
+            color: #000000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            border-radius: 40px;
+        }
+
+        .profile-btn.active .avatar {
+            box-shadow: 0 0 0 3px rgb(255, 0, 0), 0 0 0 5px #e5ff00;
+        }
+
+        .chat-area {
+            background-image: url('motupatlu.jpg.jfif');
+            background-size: cover;
+            background-position: center;
+            padding: 18px 14px 12px 14px;
+            min-height: 400px;
+            max-height: 440px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chat-area>div {
+            text-align: center;
+            color: #000000;
+            padding: 20px;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 12px 18px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            word-wrap: break-word;
+            position: relative;
+        }
+
+        .message.sent {
+            align-self: flex-end;
+            background: #ff0000;
+            border-bottom-right-radius: 4px;
+            color: white;
+            /* ← FIXED: Added text color */
+        }
+
+        .message.received {
+            align-self: flex-start;
+            background: #fbff00;
+            border-bottom-left-radius: 4px;
+            color: black;
+            /* ← FIXED: Added text color */
+        }
+
+        .message .time {
+            display: block;
+            font-size: 0.65rem;
+            margin-top: 6px;
+            opacity: 0.7;
+            text-align: right;
+        }
+
+        .message.received .time {
+            text-align: left;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            font-size: 12px;
+            cursor: pointer;
+            opacity: 0;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            padding: 0;
+            line-height: 1;
+        }
+
+        .message:hover .delete-btn {
+            opacity: 1;
+        }
+
+        .delete-btn:hover {
+            background: #cc0000;
+            transform: scale(1.1);
+        }
+
+        .input-bar {
+            background: #ff0000;
+            padding: 14px 16px 18px 16px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            border-top: 2px solid #ffee00;
+        }
+
+        .input-bar input {
+            flex: 1;
+            padding: 14px 18px;
+            border: none;
+            border-radius: 50px;
+            background: rgb(255, 0, 0);
+            font-size: 1rem;
+            outline: 2px solid transparent;
+            transition: 0.2s;
+            color: white;
+            /* ← FIXED: Added text color */
+        }
+
+        .input-bar input:focus {
+            outline: 2px solid #ffee00;
+        }
+
+        .input-bar button {
+            background: #fffb00;
+            border: none;
+            color: rgb(255, 0, 0);
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .input-bar button:hover {
+            background: #fd9696;
+            transform: scale(1.05);
+        }
+
+        .input-bar button:active {
+            transform: scale(0.95);
+        }
+
+        .counter {
+            padding: 10px;
+            text-align: center;
+            background: #ff0000;
+            font-size: 0.9rem;
+            color: #fffb00;
+            font-weight: 500;
+        }
+
+        .counter span {
+            font-weight: 700;
+            color: #000000;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="messenger-box">
+        <div class="profile-header">
+            <button class="profile-btn active" id="btnA">
+                <div class="avatar avatar-a">
+                    <img src="motu.jpg.jfif" alt="Profile A">
+                </div>
+                <span>Motu</span>
+            </button>
+            <button class="profile-btn" id="btnB">
+                <div class="avatar avatar-b">
+                    <img src="patlu.jpg.jfif" alt="Profile B">
+                </div>
+                <span>Patlu</span>
+            </button>
+        </div>
+        <div class="chat-area" id="chatContainer"></div>
+        <div class="input-bar">
+            <input type="text" id="msgInput" placeholder="Type a message...">
+            <button id="sendBtn">➤</button>
+        </div>
+        <div class="counter">
+            📨 Total messages: <span id="countDisplay">0</span>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const chatArea = document.getElementById('chatContainer');
+            const msgInput = document.getElementById('msgInput');
+            const sendBtn = document.getElementById('sendBtn');
+            const btnA = document.getElementById('btnA');
+            const btnB = document.getElementById('btnB');
+            const countSpan = document.getElementById('countDisplay');
+            let activeProfile = 'A';
+            const STORAGE_KEY = 'twoProfileMessages';
+
+            function getMessages() {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                if (stored) {
+                    try {
+                        return JSON.parse(stored);
+                    } catch (e) {
+                        return [];
+                    }
+                }
+                return [];
+            }
+
+            function saveMessages(messages) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+                countSpan.textContent = messages.length;
+            }
+
+            function addExampleMessages() {
+                const existing = getMessages();
+                if (existing.length === 0) {
+                    const demo = [
+                        { from: 'A', text: 'Hello Patlu! ', timestamp: '09:15' },
+                        { from: 'B', text: 'Kiya hy Motu?', timestamp: '09:17' },
+                    ];
+                    saveMessages(demo);
+                }
+            }
+
+            function deleteMessage(indexToDelete) {
+                const confirmDelete = confirm('Delete this message?');
+                if (!confirmDelete) {
+                    return;
+                }
+                const messages = getMessages();
+                messages.splice(indexToDelete, 1);
+                saveMessages(messages);
+                renderMessages();
+            }
+            function deleteMessage(indexToDelete) {
+                const confirmDelete = confirm('Delete this message?');
+                if (!confirmDelete) {
+                    return;
+                }
+                const messages = getMessages();
+                messages.splice(indexToDelete, 1);
+                saveMessages(messages);
+                renderMessages();
+            }
+
+            // ← ADD THIS LINE to make it global
+            window.deleteMessage = deleteMessage;
+            function renderMessages() {
+                // ← FIXED: Removed debugger;
+                const messages = getMessages();
+                if (messages.length === 0) {
+                    chatArea.innerHTML = `<div class="empty-chat"> No messages yet</div>`;
+                    countSpan.textContent = 0;
+                    return;
+                }
+                let html = '';
+                for (let i = 0; i < messages.length; i++) {
+                    const msg = messages[i];
+                    const isSent = (msg.from === activeProfile);
+                    const bubbleClass = isSent ? 'sent' : 'received';
+                    const time = msg.timestamp || '00:00';
+                    //const safeText = escapeHTML(msg.text);
+                    html += `
+      <div class="message ${bubbleClass}">
+        ${msg.text}
+        <span class="time">${time}</span>
+        <button class="delete-btn" onclick="deleteMessage(${i})">🗑️</button>
+      </div>
+    `;
+                }
+                chatArea.innerHTML = html;
+                chatArea.scrollTop = chatArea.scrollHeight;
+                countSpan.textContent = messages.length;
+            }
+            //debugger;
+            function getCurrentTime() {
+                const now = new Date();
+                const hours = String(now.getHours()).padStart(2, '0');
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                return hours + ':' + minutes;
+            }
+
+            function sendMessage() {
+                debugger;
+                const text = msgInput.value.trim();
+                if (text === '') {
+                    msgInput.focus();
+                    return;
+                }
+
+                const messages = getMessages();
+                const newMsg = {
+                    from: activeProfile,
+                    text: text,
+                    timestamp: getCurrentTime()
+                };
+                messages.push(newMsg);
+                saveMessages(messages);
+                msgInput.value = '';
+                renderMessages();
+                msgInput.focus();
+            }
+
+            function setActiveProfile(profile) {
+                if (profile === activeProfile) return;
+                activeProfile = profile;
+                if (profile === 'A') {
+                    btnA.classList.add('active');
+                    btnB.classList.remove('active');
+                } else {
+                    btnB.classList.add('active');
+                    btnA.classList.remove('active');
+                }
+                renderMessages();
+            }
+
+            btnA.addEventListener('click', function () {
+                setActiveProfile('A');
+            });
+            btnB.addEventListener('click', function () {
+                setActiveProfile('B');
+            });
+            sendBtn.addEventListener('click', sendMessage);
+            msgInput.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    sendMessage();
+                }
+            });
+            window.addEventListener('storage', function (event) {
+                // ← FIXED: Removed debugger
+                if (event.key === STORAGE_KEY) {
+                    renderMessages();
+                }
+            });
+
+            btnA.classList.add('active');
+            activeProfile = 'A';
+            addExampleMessages();  // ← FIXED: Uncommented this line
+            renderMessages();
+            msgInput.focus();
+        });
+    </script>
+</body>
+
+</html>
